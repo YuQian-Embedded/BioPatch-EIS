@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智能创面监测项目 · 团队 GitHub 协同使用指南</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --subcard: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --success: #059669;
+      --warning: #d97706;
+      --accent: #7c3aed;
+      --code-bg: #e2e8f0;
+      --code-fg: #1e293b;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --subcard: #0f172a;
+        --border: #334155;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-fg: #ffffff;
+        --success: #34d399;
+        --warning: #fbbf24;
+        --accent: #a78bfa;
+        --code-bg: #334155;
+        --code-fg: #e2e8f0;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      padding: 24px 16px 48px;
+    }
+    .container { max-width: 1020px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    h1 { font-size: 22px; font-weight: 700; margin-top: 10px; }
+    h2 { font-size: 16px; font-weight: 700; }
+    .subtitle { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .subbox {
+      background: var(--subcard);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      background: var(--subcard);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .tag {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    code {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    pre {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--code-fg);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      padding: 10px;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--subcard);
+      color: var(--text);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+    .dir-item {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--subcard);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 12px;
+      cursor: pointer;
+      margin-bottom: 6px;
+      text-align: left;
+    }
+    .dir-item.active { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .small-muted { font-size: 12px; color: var(--muted); }
+    .bold { font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <div class="card">
+      <span class="badge">团队通用操作手册 v1.0</span>
+      <h1>智能创面监测项目 · GitHub 团队协同与开发指南</h1>
+      <p class="subtitle">不需要每个人都懂写代码。不管你是负责文档汇报、实验测试，还是硬件/嵌入式开发，这里都有适合你的 3 分钟上手方法。</p>
+
+      <div class="grid-2" style="margin-top: 16px;">
+        <div class="subbox">
+          <div class="bold" style="color: var(--success); margin-bottom: 4px;">铁律 01 · 本地跑通才准合入 main</div>
+          <p class="small-muted">主分支 <code>main</code> 是全队的“黄金成品库”。调试中的半成品先推到个人分支，只有本地测试/编译 0 报错后，才允许合并进 <code>main</code>。</p>
+        </div>
+        <div class="subbox">
+          <div class="bold" style="color: var(--accent); margin-bottom: 4px;">铁律 02 · 用规范提交代替手工周报</div>
+          <p class="small-muted">平时不需要专门花时间手工写周报。每次提交写清做了什么（如 <code>hw: 修正电源电阻</code>），汇报前一键拉 <code>git log</code> 让 AI 总结即可。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 1: Role Switcher -->
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h2>1. 按你的角色看怎么用（点击切换）</h2>
+          <p class="subtitle">找到自己所属的小组角色，只需要看对应的那一份指引</p>
+        </div>
+        <div class="tabs" id="roleTabs">
+          <button class="btn active" onclick="switchRole('lead', this)">组长与文档成员（零代码）</button>
+          <button class="btn" onclick="switchRole('dev', this)">硬件 / 软件开发成员</button>
+          <button class="btn" onclick="switchRole('lab', this)">实验测试 / 资料整理成员</button>
+        </div>
+      </div>
+      <div id="roleContent"></div>
+    </div>
+
+    <!-- Section 2: GitHub Features -->
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h2>2. GitHub 网页功能全景地图</h2>
+          <p class="subtitle">点进仓库页面顶部那一排菜单，各自到底能干什么？</p>
+        </div>
+        <div class="tabs" id="filterTabs">
+          <button class="btn active" onclick="filterFeatures('all', this)">全部</button>
+          <button class="btn" onclick="filterFeatures('core', this)">每天必用</button>
+          <button class="btn" onclick="filterFeatures('auto', this)">自动门禁/统计</button>
+          <button class="btn" onclick="filterFeatures('paper', this)">论文/加分展示</button>
+          <button class="btn" onclick="filterFeatures('skip', this)">暂不用管</button>
+        </div>
+      </div>
+      <div class="grid-3" id="featureGrid"></div>
+    </div>
+
+    <!-- Section 3 & 4: Dirs + Commit Builder -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2>3. 仓库文件夹地盘划分（点击查看说明）</h2>
+            <p class="subtitle">各管各的目录，永远不会误删别人的东西</p>
+          </div>
+        </div>
+        <div id="dirList"></div>
+        <div id="dirDetail" class="subbox small-muted" style="margin-top: 10px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2>4. 规范提交语生成器</h2>
+            <p class="subtitle">选好分类并填一句话，自动生成能直接复制的提交命令</p>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div>
+            <label class="small-muted bold">选择修改类型前缀</label>
+            <select id="commitType" onchange="updateCommit()">
+              <option value="hw">hw: 硬件原理图 / PCB / 3D外壳修改</option>
+              <option value="fw">fw: 单片机嵌入式代码 / 蓝牙驱动</option>
+              <option value="sw">sw: 电脑上位机 / Python 拟合算法</option>
+              <option value="sim">sim: LTspice 电路仿真 / COMSOL 仿真</option>
+              <option value="test">test: 实验室数据采集 / 测试脚本</option>
+              <option value="doc">doc: 申报书 / 论文草稿 / 实验图片整理</option>
+            </select>
+          </div>
+          <div>
+            <label class="small-muted bold">用大白话写清楚这一步做完了什么</label>
+            <input id="commitMsg" type="text" oninput="updateCommit()" value="修正 nPM1100 充电电阻为 30kOhm 并跑通检测" />
+          </div>
+          <div class="subbox">
+            <div class="row-between">
+              <span class="small-muted">生成的标准 Git 提交指令：</span>
+              <button class="btn active" id="copyBtn" onclick="copyText('commitPreview', 'copyBtn', '复制指令')">复制指令</button>
+            </div>
+            <pre id="commitPreview"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 5: AI + GitHub Workflow -->
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h2>5. 开发提效秘诀：AI + GitHub 省钱防失忆工作流</h2>
+          <p class="subtitle">在一个聊天窗里越聊越长不仅巨费钱，AI 还会产生幻觉。按这 4 步循环，Token 花费直降 80%！</p>
+        </div>
+      </div>
+      <div class="grid-4">
+        <div class="subbox">
+          <div class="bold" style="color: var(--primary); margin-bottom: 4px;">Step 1 · 新窗只做 1 件事</div>
+          <p class="small-muted">每次让 Claude Code / Codex 只解决 1 个明确小问题，开局让它先读根目录 100 行的 <code>CLAUDE.md</code> 了解全貌。</p>
+        </div>
+        <div class="subbox">
+          <div class="bold" style="color: var(--success); margin-bottom: 4px;">Step 2 · 本地自测验证</div>
+          <p class="small-muted">AI 写完代码或改完参数后，必须亲自运行本地测试脚本或编译，亲眼看到 PASS 才算完成。</p>
+        </div>
+        <div class="subbox">
+          <div class="bold" style="color: var(--accent); margin-bottom: 4px;">Step 3 · Git 存档更新进度</div>
+          <p class="small-muted">把最新进度写进 <code>CLAUDE.md</code>，执行 <code>git commit &amp;&amp; git push</code>，把成果永久锁进仓库历史。</p>
+        </div>
+        <div class="subbox">
+          <div class="bold" style="color: var(--warning); margin-bottom: 4px;">Step 4 · 果断 /clear 清空</div>
+          <p class="small-muted">存档完立刻在终端输入 <code>/clear</code>（或新开对话窗）！进度已存在 Git 文件里，无需带着几万字废话继续烧钱。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Log Extractor -->
+    <div class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+      <div style="flex:1; min-width: 260px;">
+        <div class="bold">月底交大创材料 / 导师汇报怎么办？一键导出工作时间线</div>
+        <p class="small-muted" style="margin: 4px 0 8px;">在项目终端运行以下指令，把输出结果直接发给 AI 即可 30 秒变成规范进展文档：</p>
+        <pre id="logCmd">git log --since="14 days ago" --pretty=format:"%ad | %an | %s" --date=short</pre>
+      </div>
+      <button class="btn active" id="copyLogBtn" onclick="copyText('logCmd', 'copyLogBtn', '复制导出命令')" style="padding: 10px 16px;">复制导出命令</button>
+    </div>
+
+  </div>
+
+  <script>
+    const roleData = {
+      lead: {
+        title: "组长 & 文档整理成员（完全不需要敲 Git 命令行）",
+        steps: [
+          { tag: "看进度", text: "打开浏览器进入仓库网页，点击 Code 页面上方的「Commits（时钟图标）」或「Insights -> Contributors」，就能直观看到每周谁做了什么、改了多少内容，写汇报材料直接抄。" },
+          { tag: "交文档/图片", text: "点进 docs/ 文件夹 -> 点击右上角 Add file -> Upload files -> 像发微信一样把 PPT、文献 PDF、会议纪要拖进去 -> 点击绿色 Commit changes 保存。" },
+          { tag: "分任务催进度", text: "点击顶部 Issues -> New issue，写好任务要求（比如“周五前完成芯片选型复核”），在右侧 Assignees 指定给对应同学。做完由他关闭，微信群再也不用反复追问。" },
+          { tag: "⚠️ 文档格式避坑", text: "不要把同一个 Word 文档在仓库里来回覆盖，Git 看不出 Word 改了哪句话。文字草稿统一用纯文本 Markdown（.md）写，最后交学院签字前再导出成 Word 排版。" }
+        ]
+      },
+      dev: {
+        title: "硬件 / 嵌入式固件 / 上位机开发成员（标准工程流）",
+        steps: [
+          { tag: "1. 拉分支开发", text: "每次开始新任务先从最新 main 拉一条独立分支：git checkout main && git pull && git checkout -b feat/你的任务名" },
+          { tag: "2. 本地跑通再提交", text: "严禁把编译报错或跑不通的半成品直接推到 main！必须在本地跑通 python tests/run_all_tests.py 或嵌入式编译器 0 Error 才算过关。" },
+          { tag: "3. 提 PR 申请合并", text: "推上开发分支后，去 GitHub 网页点绿色的 Compare & pull request，等待云端 Actions 自动检查亮绿勾后，再点 Merge 合并入 main。" },
+          { tag: "4. 硬件里程碑打包", text: "每当 PCB 准备发嘉立创打样时，在右侧 Releases 打一个标签（如 v1.0-pcb），把 Gerber 压缩包、BOM 表和对应的测试固件打包存档，永不混淆版本。" }
+        ]
+      },
+      lab: {
+        title: "实验测试 / 材料体模 / 科研数据记录成员",
+        steps: [
+          { tag: "保存波形图（防微信过期）", text: "示波器、电化学工作站拍到的波形图，千万别只留在微信群（微信图片 7 天会清理过期）。在 GitHub 开一个实验记录 Issue，直接把图片拖进文本框保存，永久不丢。" },
+          { tag: "上传原始数据表", text: "电化学工作站或上位机导出的 .csv / .xlsx 原始测量数据，命名好日期和浓度（如 20261205_saline_0.9pct.csv），直接通过网页上传到 simulation/data/ 目录。" },
+          { tag: "对标验证", text: "把自研贴片和台式仪器的对比数据整理好，交给上位机脚本直接生成顶刊标准的 Nyquist 对比曲线图。" }
+        ]
+      }
+    };
+
+    const features = [
+      { name: "Code (代码仓库)", cat: "core", badge: "每天必用", desc: "存放全部代码、原理图导出件、仿真脚本与文档的大本营。包含 Branch（分支防改崩）和 .gitignore（屏蔽编译垃圾）。" },
+      { name: "Issues (工单与图床)", cat: "core", badge: "每天必用", desc: "派发任务单、记录芯片调试 Bug。支持直接粘贴拖入示波器高清截图，永久保存不过期。" },
+      { name: "Pull Requests (合并安检)", cat: "core", badge: "每天必用", desc: "践行“测通再进主库”铁律的闸门。一行行对比改动内容（Diff），确认无误才允许合入 main。" },
+      { name: "Releases (版本快照)", cat: "core", badge: "打样必用", desc: "每次 PCB 投板打样或固件重大定版时打包一份（含 Gerber + BOM + hex固件），一秒找回任意历史实物版本。" },
+      { name: "Actions (自动质检机器人)", cat: "auto", badge: "每月2000分钟免费", desc: "每次提交自动在云端免费跑测试脚本，不通过直接标红叉拦截，防止坏代码混入仓库。" },
+      { name: "Projects (可视化看板)", cat: "auto", badge: "进度管理", desc: "把零散的 Issues 自动排成「待办 / 进行中 / 已完成」三栏卡片，组长不用问人就能看到全局进度。" },
+      { name: "Insights (贡献度统计)", cat: "auto", badge: "客观工分", desc: "自动统计每位成员的 Commit 次数和改动量雷达图，大创结项评贡献度时拿出最客观的证据。" },
+      { name: "README.md (主页说明书)", cat: "paper", badge: "论文门面", desc: "仓库首页展示区。放置系统 3D 图、电路架构与使用教程，发论文附开源链接时给审稿人看。" },
+      { name: "Pages / Wiki (官网与手册)", cat: "paper", badge: "展示加分", desc: "Wiki 写烧录接线与体模 SOP；Pages 可一键免费生成独立项目展示网页放到论文与个人简历里。" },
+      { name: "Packages / Codespaces / Sponsors", cat: "skip", badge: "暂不需要", desc: "分别是发布软件包、网页云租用开发机（硬件要本地接示波器不适用）和开源打赏，现阶段直接忽略。" }
+    ];
+
+    const dirs = [
+      { path: "CLAUDE.md", owner: "全员 / AI锚点", detail: "项目核心摘要（限150行内）：锁定芯片选型、引脚映射表、当前做到了哪一步。每次开新 AI 窗口先读它，直接省下 80% Token 费用。" },
+      { path: ".gitignore", owner: "开发配置", detail: "垃圾拦截名单：自动忽略 Keil/Segger 编译产生的几百MB临时文件、LTspice 巨型 .raw 波形、Python 缓存和私密 API Key。" },
+      { path: "README.md", owner: "全员门面", detail: "打开仓库第一眼看到的主页：放整机示意图、快速上手步骤与团队核心规范。" },
+      { path: "hardware/", owner: "硬件主力", detail: "存放嘉立创 EDA 原理图 PDF、BOM 元器件表、投板 Gerber 压缩包、3D 打印外壳 .STL 模型（勿放临时备份文件）。" },
+      { path: "firmware/", owner: "嵌入式开发", detail: "存放 nRF52833 蓝牙工程与 AD5941 阻抗/电化学 C 语言驱动源码。" },
+      { path: "software/", owner: "上位机开发", detail: "存放 Python 蓝牙数据接收程序、实时 Nyquist 半圆绘图界面源码。" },
+      { path: "simulation/", owner: "仿真与算法", detail: "存放 LTspice 电路仿真文件 (.asc)、Python Cole-Cole 圆弧拟合脚本以及实验采集的原始 CSV 数据。" },
+      { path: "docs/", owner: "组长 & 文档组", detail: "【非技术专属安全区】存放芯片手册 PDF、大创申报书、文献笔记和会议图片。组长可直接通过网页上传文件，不会弄乱任何代码。" },
+      { path: "tests/", owner: "自动化质检", detail: "存放自动化断言验证脚本（如 run_all_tests.py），供本地提交前和云端 GitHub Actions 自动检查。" }
+    ];
+
+    function switchRole(role, el) {
+      document.querySelectorAll('#roleTabs .btn').forEach(b => b.classList.remove('active'));
+      if (el) el.classList.add('active');
+      const data = roleData[role];
+      document.getElementById('roleContent').innerHTML = `
+        <div class="bold" style="color: var(--primary); margin-bottom: 12px;">${data.title}</div>
+        <div class="grid-2">
+          ${data.steps.map(s => `
+            <div class="subbox">
+              <div class="bold" style="font-size:13px; margin-bottom:4px;">${s.tag}</div>
+              <p class="small-muted">${s.text}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function filterFeatures(cat, el) {
+      document.querySelectorAll('#filterTabs .btn').forEach(b => b.classList.remove('active'));
+      if (el) el.classList.add('active');
+      const list = cat === 'all' ? features : features.filter(f => f.cat === cat);
+      document.getElementById('featureGrid').innerHTML = list.map(f => `
+        <div class="subbox">
+          <div class="row-between">
+            <span class="bold" style="font-size:13px;">${f.name}</span>
+            <span class="tag">${f.badge}</span>
+          </div>
+          <p class="small-muted">${f.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderDirs() {
+      document.getElementById('dirList').innerHTML = dirs.map((d, idx) => `
+        <button class="dir-item ${idx === 0 ? 'active' : ''}" onclick="selectDir(${idx}, this)">
+          <span class="bold">${d.path}</span>
+          <span class="small-muted">${d.owner}</span>
+        </button>
+      `).join('');
+      selectDir(0);
+    }
+
+    function selectDir(idx, el) {
+      document.querySelectorAll('.dir-item').forEach(b => b.classList.remove('active'));
+      if (el) {
+        el.classList.add('active');
+      } else {
+        document.querySelectorAll('.dir-item')[idx]?.classList.add('active');
+      }
+      const d = dirs[idx];
+      document.getElementById('dirDetail').innerHTML = `<div class="bold" style="color:var(--text); margin-bottom:4px;">${d.path}（归属：${d.owner}）</div><div>${d.detail}</div>`;
+    }
+
+    function updateCommit() {
+      const type = document.getElementById('commitType').value;
+      const msg = document.getElementById('commitMsg').value.trim() || '更新项目内容';
+      document.getElementById('commitPreview').textContent = `git add .\ngit commit -m "${type}: ${msg}"\ngit push`;
+    }
+
+    function copyText(sourceId, btnId, defaultLabel) {
+      const text = document.getElementById(sourceId).textContent;
+      const btn = document.getElementById(btnId);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          btn.textContent = '已复制!';
+          setTimeout(() => btn.textContent = defaultLabel, 1500);
+        });
+      }
+    }
+
+    switchRole('lead');
+    filterFeatures('all');
+    renderDirs();
+    updateCommit();
+  </script>
+</body>
+</html>

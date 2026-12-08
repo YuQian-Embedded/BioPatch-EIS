@@ -1,0 +1,59 @@
+# === Python & Virtual Environments ===
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+*.egg-info/
+
+# === Embedded C / Keil MDK / Segger / nRF Connect SDK ===
+build/
+Objects/
+Listings/
+DebugConfig/
+*.o
+*.d
+*.crf
+*.axf
+*.elf
+*.bin
+*.hex
+*.map
+*.lst
+*.lnp
+*.dep
+*.uvoptx.*
+*.uvguix.*
+*.JLinkLog.txt
+
+# === Simulation Artifacts (LTspice / COMSOL / MATLAB) ===
+*.raw
+*.fft
+*.op.raw
+*.log
+*.net
+*.asv
+*.mph~
+
+# === EDA & CAD Temp Files ===
+*.bak
+*.tmp
+*~$*
+.~lock.*
+~$*
+*.LCK
+History/
+__Previews/
+
+# === Secrets & Environment ===
+.env
+.env.local
+*.key
+*.pem
+
+# === OS Metadata ===
+.DS_Store
+Thumbs.db
+desktop.ini
